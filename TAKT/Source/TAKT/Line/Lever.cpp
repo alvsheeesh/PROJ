@@ -59,7 +59,7 @@ void ALever::BeginPlay()
 
 	if (!Line)
 	{
-		UE_LOG(LogTAKT, Warning, TEXT("%s: no tiene ninguna línea asignada."), *GetName());
+		UE_LOG(LogTAKT, Log, TEXT("%s: sin línea; solo avisa al accionarla (la usa una incidencia)."), *GetName());
 	}
 
 	Actuatable->OnActuated.AddDynamic(this, &ALever::HandleActuated);
