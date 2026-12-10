@@ -12,11 +12,14 @@ class UStaticMeshComponent;
 /**
  * Palanca de reparación de una línea (ADR 0017).
  *
- * Lleva un «Accionable»: al accionarla, si la línea está averiada la repara (Repair) y, si
- * bStartAfterRepair, la vuelve a arrancar (Start). En cualquier otro estado solo se mueve.
+ * Lleva un «Accionable»: al accionarla, si tiene Line y la línea está averiada la repara (Repair)
+ * y, si bStartAfterRepair, la vuelve a arrancar (Start). En cualquier otro estado solo se mueve.
  * El mango baja hasta PulledAngle y vuelve, como respuesta visual.
  *
- * Prueba sin gafas: `ke * TriggerFault` y después `ke * Actuate`.
+ * Con el sistema de incidencias (ADR 0020) se deja Line vacía: quien arregla la línea es la
+ * incidencia que tiene esta palanca en «Se resuelve al accionar».
+ *
+ * Prueba sin gafas: `ke * TriggerIncident` y después `ke * Actuate`.
  */
 UCLASS(ClassGroup = (TAKT), meta = (DisplayName = "Palanca"))
 class TAKT_API ALever : public AActor
@@ -34,7 +37,7 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
-	/** Línea que repara. Se elige en el nivel. */
+	/** Línea que repara. Vacía si la palanca arregla una incidencia (ADR 0020). */
 	UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category = "TAKT|Palanca")
 	TObjectPtr<ALineController> Line;
 
