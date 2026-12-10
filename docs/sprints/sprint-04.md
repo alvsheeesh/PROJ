@@ -1,6 +1,6 @@
 # Sprint 04 — Estabilización
 
-- **Fechas:** 2026-11-12 → 2026-11-25 (alargado el 19, al aplazarse la entrega al 26)
+- **Fechas:** 2026-11-12 → 2026-11-26 (alargado el 19, al aplazarse la entrega al 26)
 - **Objetivo:** el prototipo funciona por Quest Link desde una build de Windows, fuera del editor, sin funcionalidades nuevas, con el rendimiento medido en la build, la documentación al día y la release `prototipo`. Desde el 12 de noviembre incluye también el bucle de juego ([ADR 0018](../decisiones/0018-bucle-de-juego.md)).
 - **Release:** prototipo
 
@@ -82,3 +82,31 @@ Riesgos:
 - Build de entrega del 25 de noviembre: `BUILD SUCCESSFUL` en 2 min 47 s (la primera tardó 36 min), con los mismos dos avisos de extensiones de OpenXR que no se usan. En `E:\TAKT_Builds\Windows\TAKT.exe`.
 - Prueba de la build por Link: el jugador aparece delante de la cinta, la escena se ve iluminada, el marcador se lee y el bucle funciona (en una partida, 90 puntos y 15 sueltos). Con `stat unit`: 15,5 ms por fotograma (unos 65 fps), GPU 10,5 ms e hilo de juego 15,3 ms. Se ve fluido, pero queda por debajo de los 72 fps del objetivo: el límite es el hilo de juego, como ya se vio en el editor ([ADR 0015](../decisiones/0015-rendimiento-por-link.md)). Se revisa después de la entrega.
 - Entrega al tutor: la carpeta completa de la build en un ZIP, adjunta a la release `prototipo`.
+- Arreglo de las PR de la entrega (#24 y #25) y publicación de la release `prototipo`. La sesión del día fue de 12:00 a 13:40 (1,7 h); el commit `3d4df03` ya llevaba 1,2 h, así que las 0,5 h que faltan se suman al commit de TAKT-42.
+
+## Revisión
+
+**Objetivo cumplido, con recortes, pero el prototipo no convenció.** El prototipo funciona por Quest Link desde una build de Windows, fuera del editor, con el bucle de juego de la [ADR 0018](../decisiones/0018-bucle-de-juego.md): coger de la bandeja, colocar en pareja, puntuar y reparar el atasco con la palanca. Se entregó el 26 de noviembre con la release `prototipo`.
+
+Entregado:
+- Build de Windows (TAKT-36): la primera tardó 36 minutos y la de entrega 2 min 47 s, las dos sin errores.
+- Bucle de juego: dispensador, caja de salida y marcador (TAKT-37, TAKT-38 y TAKT-39), montados y probados por Link.
+- Iluminación con una luz de cielo móvil y la luz de estado tiñendo la zona de trabajo (TAKT-41).
+- Documentación de la entrega (README, planificación y bitácora) y release `prototipo`.
+
+No entregado, y por qué:
+- **Partida contrarreloj con récord (TAKT-40):** recorte previsto en la ADR 0018; no quedaba tiempo. Queda sustituida por el turno con pedido de la Alpha (TAKT-44).
+- **72 fps por Link:** la build se queda en unos 65 fps (15,5 ms por fotograma); el límite es el hilo de juego.
+
+Valoración del tutor: no bastaba como prototipo, y los compañeros que lo probaron no entendían cuál era el objetivo. De ahí sale el alcance de la Alpha ([ADR 0019](../decisiones/0019-alcance-de-la-alpha.md)).
+
+Horas del sprint: 8,5 h (1,7 h la semana 5, 5,1 h la semana 6 y 1,7 h el 26 de noviembre).
+
+## Retrospectiva
+
+- **Mantener:** las sesiones con gafas dan resultado. El bucle de juego y la iluminación se montaron y probaron en dos sesiones con gafas (22 y 25 de noviembre), y la build de entrega funcionó por Link a unos 65 fps.
+- **Mantener:** el diseño pensado para recortar. La partida contrarreloj se pudo quitar sin tocar el resto del bucle.
+- **Cambiar:** las horas. Las dos semanas del sprint se quedaron por debajo del mínimo (1,7 h y 5,1 h) y no se hicieron cuatro sesiones previstas (15, 16, 18 y 23 de noviembre).
+- **Cambiar:** el cierre con Git. Un guardado que no llegaba al disco, la PR #21 abierta al revés (de `main` a `develop`) y la etiqueta `prototipo` creada dos veces costaron tiempo el día de la entrega.
+- **Cambiar:** acordar con el tutor lo que espera **antes** de entregar, y que la partida tenga un objetivo claro desde el primer minuto.
+- **Cambiar:** hitos con fecha y contenido en lugar de un mínimo de horas, y menos proceso ([ADR 0022](../decisiones/0022-ritmo-por-hitos.md) y [ADR 0023](../decisiones/0023-automatizacion-por-linea-de-comandos.md)).

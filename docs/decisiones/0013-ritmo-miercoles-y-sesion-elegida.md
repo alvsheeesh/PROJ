@@ -1,6 +1,6 @@
 # 0013 — Ritmo de trabajo: miércoles fijo y una segunda sesión elegida cada semana
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por [0022](0022-ritmo-por-hitos.md)
 - **Fecha:** 2026-10-22
 - **Sustituye a:** [0011](0011-ritmo-de-trabajo.md)
 - **Tarea:** TAKT-27

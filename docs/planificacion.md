@@ -15,9 +15,18 @@
 | 2026-11-12 | El tutor pide un bucle de juego: amplía el alcance ([ADR 0018](decisiones/0018-bucle-de-juego.md)) |
 | 2026-11-19 | La entrega se aplaza al 26 de noviembre; el sprint 04 se alarga hasta el 25 |
 | 2026-11-25 | Build de entrega |
-| **2026-11-26 15:00** | **Entrega del prototipo** y release `prototipo` |
+| 2026-11-26 15:00 | Entrega del prototipo y release `prototipo`. Plan de la Alpha ([ADR 0019](decisiones/0019-alcance-de-la-alpha.md)) |
+| 2026-12-09 | H1: no cumplido; el sprint 05 se queda sin sesiones ([revisión](sprints/sprint-05.md#revisión)). Ritmo por hitos ([ADR 0022](decisiones/0022-ritmo-por-hitos.md)) |
+| 2026-12-23 | H2: APK en las Quest 2, turno con pedido, incidencias y zona en gris. Se enseña al tutor |
+| 2027-01-06 | H3: bot guía, turno de tutorial y segundo turno |
+| 2027-01-20 | H4: prueba del primer minuto con compañeros y arreglos |
+| 2027-01-21 → 01-27 | Congelación: nada nuevo |
+| 2027-01-27 | Entrega |
+| **2027-01-28 15:00** | **Alpha** |
 
 ## Ritmo de trabajo
+
+Desde el 9 de diciembre el ritmo se controla **por hitos**, no por horas ([ADR 0022](decisiones/0022-ritmo-por-hitos.md)): en cada hito se comprueba qué está hecho y, si falla, se decide en ese momento si se recorta o se meten más horas. Las horas se siguen apuntando en los commits. Lo que sigue es el ritmo anterior, vigente hasta el 9 de diciembre.
 
 Mínimo de **6 horas a la semana** en dos sesiones: el **miércoles por la mañana**, fijo y de 4 horas o más, y una **segunda sesión** que se elige en el control de cada miércoles para la semana siguiente. Cada sesión acaba con push. Si la segunda sesión se pierde, se recupera antes del miércoles siguiente. Detalle en la [ADR 0013](decisiones/0013-ritmo-miercoles-y-sesion-elegida.md), que sustituye a la [ADR 0011](decisiones/0011-ritmo-de-trabajo.md) (tres sesiones fijas y 9 h a la semana, vigente hasta el 21 de octubre).
 
@@ -38,7 +47,7 @@ El alcance está fijado en la [ADR 0006](decisiones/0006-alcance-del-prototipo.m
 | [01](sprints/sprint-01.md) · Pipeline Quest 2 | 1–14 oct | Entorno instalado y flujo de trabajo definido. **Sin proyecto:** pasa al sprint 02. |
 | [02](sprints/sprint-02.md) · Proyecto y línea | 15–28 oct | ✅ TAKT corre por Link desde el repositorio, se coge un objeto con los mandos y un tramo de cinta en C++ transporta objetos, con estado de la máquina (marcha/parada). |
 | [03](sprints/sprint-03.md) · Avería | 29 oct–11 nov | ✅ (pila sin reponer: recorte). Rendimiento por Link (TAKT-26, viene del sprint 02). Coger de una pila y colocar en la cinta. Una avería de principio a fin: aparece, para la máquina, se repara con una interacción física y la máquina vuelve a funcionar. Indicador mínimo de estado. |
-| [04](sprints/sprint-04.md) · Estabilización | 12–25 nov | ✅ Build de Windows, bucle de juego ([ADR 0018](decisiones/0018-bucle-de-juego.md)) sin la partida contrarreloj (recorte), iluminación, documentación y release `prototipo`. Sin APK autónomo. |
+| [04](sprints/sprint-04.md) · Estabilización | 12–26 nov | ✅ Build de Windows, bucle de juego ([ADR 0018](decisiones/0018-bucle-de-juego.md)) sin la partida contrarreloj (recorte), iluminación, documentación y release `prototipo`. Sin APK autónomo. |
 
 ## Semana a semana
 
@@ -55,6 +64,19 @@ Semanas de jueves a miércoles; la sesión del miércoles queda justo antes de l
 
 Total previsto: unas 24 horas de mínimo (4 semanas × 6 h) desde el 22 de octubre. Con los recortes ya aplicados, el alcance cabe justo: las horas de más son el colchón.
 
-## Después del prototipo
+## Hasta la Alpha
 
-Volver al objetivo autónomo en las Quest 2 (Meta XR Plugin y APK), oleadas y progresión, más tipos de avería, UI/UX en VR completa, seguimiento de manos, audio y arte, y rendimiento y build final. Se planifica tras la entrega del 26 de noviembre.
+Alcance en la [ADR 0019](decisiones/0019-alcance-de-la-alpha.md): un turno de trabajo con pedido en las Quest 2 sin cable (APK), incidencias absurdas que se arreglan con un gesto físico ([ADR 0020](decisiones/0020-hibrido-cpp-blueprint-incidencias.md)), armario de herramientas, bot guía con un turno de tutorial y locomoción con joystick ([ADR 0021](decisiones/0021-locomocion.md)). Criterio: alguien que no lo ha jugado entiende qué hacer en un minuto sin que nadie se lo explique.
+
+| Hito | Fecha | Contenido | Sprint |
+|------|-------|-----------|--------|
+| H1 | 9 dic | APK en las Quest 2, turno con pedido, base de incidencias y zona en gris con el armario. ❌ Sin sesiones: pasa entero a H2. | [05](sprints/sprint-05.md) |
+| H2 | 23 dic | Lo de H1 y, si da tiempo: locomoción, NPC con bate, canasta y diana, sonido y vibración. Se enseña al tutor antes de las vacaciones. | [06](sprints/sprint-06.md) |
+| H3 | 6 ene | Bot guía y turno de tutorial; un segundo turno más difícil. | — |
+| H4 | 20 ene | Prueba del primer minuto con compañeros y arreglos. Si sobra tiempo, el dinosaurio y un pase visual *low-poly*. | — |
+| Congelación | 21–27 ene | Nada nuevo: APK final, documentación y PR. Entrega el miércoles 27. | — |
+
+| Sprint | Fechas | Objetivo |
+|--------|--------|----------|
+| [05](sprints/sprint-05.md) · Quest y turno | 26 nov–9 dic | ❌ H1. No hubo sesiones; todas las tareas pasan al sprint 06. |
+| [06](sprints/sprint-06.md) · Quest y turno | 10–23 dic | H2: APK (TAKT-15, 19 y 20), sistema de incidencias (TAKT-43), turno con pedido (TAKT-44) y zona en gris con el armario (TAKT-45). |
