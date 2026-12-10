@@ -28,3 +28,8 @@ Riesgos:
 - Sesión desde las 16:14. Sprint 05 cerrado en Jira sin ninguna tarea hecha y sprint 06 creado con TAKT-15, 19, 20, 42, 43, 44, 45 y 46.
 - TAKT-42: revisión y retrospectiva de los sprints 04 y 05, ADR 0019 a 0023 y planificación por hitos hasta la Alpha.
 - Comprobado en el editor: `BP_XRPawn` ya gira por pasos (45°), pero `IA_Move` hace teletransporte y no hay desplazamiento continuo ni viñeta ([ADR 0021](../decisiones/0021-locomocion.md)).
+
+### 2026-12-10 (jueves)
+- Sesión desde las 18:00, sin gafas. TAKT-43: incidencia base `AIncident` (para la línea al empezar y la arranca al resolverse) y `UIncidentDirectorComponent`, que provoca una incidencia al azar cada 15-30 s mientras la línea va. Primera incidencia en Blueprint: `BP_Incidencia_Atasco`, que se arregla con la palanca. En `L_Dev_Cinta` el director sustituye a «Averías aleatorias» y la palanca ya no repara la línea por su cuenta ([ADR 0020](../decisiones/0020-hibrido-cpp-blueprint-incidencias.md)).
+- Pruebas: 4 tests de automatización `TAKT.Incidencias` en verde (empieza y se arregla, no empieza con la línea parada, la palanca arregla el atasco y el director las provoca). En el Play del editor, el director paró la línea a los 21,7 s (luz roja) y `ke * Actuate` la arrancó; con la línea en marcha, la palanca solo deja un aviso en el log.
+- El mapa estaba en solo lectura porque los `.umap` son bloqueables en LFS ([ADR 0002](../decisiones/0002-github-con-git-lfs.md)): se bloquea con `git lfs lock` antes de guardar y se libera al fusionar.
